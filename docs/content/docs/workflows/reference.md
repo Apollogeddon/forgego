@@ -44,7 +44,7 @@ Every stage asks for `contents: read`; `scan` also asks for `pull-requests: writ
 | `scan_runs_on` | `''` | all | Runner label for the `scan (osv)` stage, which runs in OSV-Scanner's image; empty uses GitHub's `ubuntu-latest` in a private repository and `runs_on` in a public one. See [The scan's runner](#the-scans-runner) |
 | `working_directory` | `'.'` | all | Directory containing `go.mod` |
 | `go_version` | `''` | all | Go version; empty takes the latest patch of the Go release the project's `go.mod` names, else Forge.go's default |
-| `enable_secrets` | `true` | all | Run the Gitleaks scan |
+| `enable_secrets` | `true` | all | Run the Gitleaks scan (not on a `repository_dispatch`, such as `merge`'s `auto-merged`, which Gitleaks refuses: its commit was scanned on its pull request) |
 | `run_tests` | `true` (`false` for `website.yml`) | all | Run the `test` stages — `forgego init --no-testing` sets it to `false` |
 | `artifact_name` | `'dist'` | all | Name of the build artifact |
 | `build_command` | `'go tool -modfile=.forgego/task/go.mod task build'` | all | The build stage's command |
